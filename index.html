@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="老乡鸡厨房">
-<title>老乡鸡 · 菜谱厨房</title>
+<meta name="apple-mobile-web-app-title" content="眉老板私房菜">
+<title>眉老板私房菜</title>
 <style>
   :root{
     --brand:#e8572a;--brand-dark:#c13e15;--gold:#f5b942;--cream:#fdf6ec;
@@ -24,7 +24,7 @@
     padding:calc(20px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));
     -webkit-user-select:none;user-select:none;
   }
-  .wrap{max-width:1000px;margin:0 auto}
+  .wrap{max-width:1100px;margin:0 auto}
   button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   input{font:inherit}
 
@@ -45,7 +45,7 @@
   .count-bar{color:var(--muted);font-size:13px;margin:13px 4px 15px}
 
   .grid{display:grid;gap:18px}
-  @media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
 
   .dish{background:var(--paper);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.6);transition:transform .18s ease}
   .dish:hover{transform:translateY(-3px)}
@@ -59,42 +59,69 @@
   .fav.off{color:#c9b8a5}
 
   .body{padding:15px 17px 17px;flex:1;display:flex;flex-direction:column}
-  .head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
   .head h3{font-size:19px;font-weight:800;flex:1}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .b-mini{padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#ffefe3;color:var(--brand-dark)}
   .stepper{display:inline-flex;align-items:center;gap:2px;background:#fff3e4;border:1px solid #f3d9b8;border-radius:999px;padding:3px}
   .stepper button{width:28px;height:28px;border-radius:50%;background:#fff;font-weight:800;color:var(--brand);font-size:16px;box-shadow:0 2px 6px -2px rgba(190,90,30,.5)}
   .stepper .n{min-width:24px;text-align:center;font-weight:800;font-size:14.5px;color:var(--brand-dark)}
-  .intro{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:10px}
+  .intro{color:var(--muted);font-size:13px;line-height:1.65;margin-bottom:10px}
   .prog{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
   .prog i{color:var(--brand)}
   .bar{height:5px;border-radius:4px;background:#f3e4d2;overflow:hidden;margin-bottom:12px}
   .bar>span{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--brand));transition:width .25s ease}
-  dl{font-size:13.5px;line-height:1.95;margin-bottom:12px;border-top:1px dashed var(--line);padding-top:10px}
-  dl dt{font-weight:700;color:var(--brand);font-size:12.5px;margin-bottom:3px}
+  dl{font-size:13.5px;line-height:1.95;margin-bottom:10px;border-top:1px dashed var(--line);padding-top:10px}
+  dl dt{font-weight:700;color:var(--brand);font-size:12.5px;margin-bottom:4px}
   dl dd{color:#5c4a38}
   .steps{list-style:none;counter-reset:s;font-size:13.5px}
-  .steps li{counter-increment:s;position:relative;padding:6px 0 6px 34px;line-height:1.7;color:#4c3a28;cursor:pointer;transition:opacity .15s;user-select:none}
+  .steps li{counter-increment:s;position:relative;padding:7px 0 7px 34px;line-height:1.72;color:#4c3a28;cursor:pointer;transition:opacity .15s;user-select:none}
   .steps li:hover{background:#fff7ec;border-radius:10px}
-  .steps li::before{content:counter(s);position:absolute;left:6px;top:8px;width:21px;height:21px;border-radius:50%;background:#fff;border:1.5px solid var(--line);color:var(--muted);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .steps li::before{content:counter(s);position:absolute;left:6px;top:9px;width:21px;height:21px;border-radius:50%;background:#fff;border:1.5px solid var(--line);color:var(--muted);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
   .steps li.done::before{background:var(--gold);border-color:var(--gold);color:#5c3a08;content:"✓"}
   .steps li.done{opacity:.5;text-decoration:line-through}
-  .meta{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:14px;color:var(--muted);font-size:12.5px}
+  .tips{margin-top:8px;padding:9px 11px;background:#fff8ec;border-left:3px solid var(--gold);border-radius:8px;font-size:12.5px;color:#7a5a20;line-height:1.65}
+  .tips b{color:var(--brand-dark)}
+  .vlink{margin-top:8px;display:block;text-align:center;padding:9px;background:#e8f4ff;color:#1a73e8;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none}
+  .meta{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
   .meta span{display:inline-flex;gap:4px;align-items:center}
 
-  /* 定时器 */
   .timer{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
   .timer .t-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
   .timer .t-label{font-size:12.5px;color:var(--muted);font-weight:700}
   .timer .t-display{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--brand-dark);letter-spacing:1px}
   .timer .t-display.running{color:var(--brand)}
   .timer .t-display.done{color:var(--tick)}
-  .t-ctl{display:flex;gap:8px}
+  .t-ctl{display:flex;gap:8px;flex-wrap:wrap}
   .t-ctl button{padding:7px 14px;border-radius:10px;font-size:13px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--brand-dark)}
   .t-ctl button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
   .t-ctl button:active{transform:scale(.96)}
   .t-tip{font-size:11.5px;color:var(--muted);margin-top:6px}
 
   .empty{text-align:center;color:var(--muted);padding:60px 0;font-size:15px}
+
+  /* 今日点菜 / 记录 */
+  .record-bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+  .record-bar .rbtn{flex:1;min-width:140px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:800;background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;box-shadow:var(--shadow);text-align:center}
+  .record-bar .rbtn.ghost{background:#fff;color:var(--brand-dark);border:1px solid var(--line)}
+  .today-chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+  .today-chips .tchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff3e4;border:1px solid #f3d9b8;font-size:13px;font-weight:700;color:var(--brand-dark)}
+  .today-chips .tchip b{color:#c07}
+  .rpanel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:20px}
+  .rpanel h4{font-size:16px;font-weight:800;margin-bottom:12px}
+  .rpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .rpick button{padding:7px 12px;border-radius:999px;background:#f7ede0;border:1px solid var(--line);font-size:13px;font-weight:600;color:#5c4a38}
+  .rpick button.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .rlist{list-style:none;margin-bottom:14px}
+  .rlist li{padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+  .rlist li:last-child{border-bottom:none}
+  .rlist .d{color:var(--brand-dark);font-weight:700}
+  .rlist .n{color:var(--muted);font-size:12.5px}
+  .stat{display:flex;flex-wrap:wrap;gap:10px}
+  .stat .card{min-width:120px;flex:1;padding:12px;border-radius:12px;background:#fff7ec;border:1px solid var(--line)}
+  .stat .card .num{font-size:20px;font-weight:900;color:var(--brand)}
+  .stat .card .lbl{font-size:12px;color:var(--muted);margin-top:2px}
+
   .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:48px;line-height:1.8}
   .foot .chicken{font-size:26px}
 </style>
@@ -106,11 +133,14 @@
     <div class="brand">
       <div class="logo">🐔</div>
       <div>
-        <h1>老乡鸡 · 菜谱厨房</h1>
-        <small>点收藏 · 调份量 · 打勾步骤 · 定时烹饪</small>
+        <h1>眉老板私房菜</h1>
+        <small>点菜记录 · 详细步骤 · 视频教程</small>
       </div>
     </div>
-    <button class="fav-count" id="favBtn" onclick="toggleFavFilter()">♡ 收藏 <b id="favNum">0</b></button>
+    <div style="display:flex;gap:8px">
+      <button class="fav-count" onclick="toggleRecord()">🍽 点菜记录</button>
+      <button class="fav-count" id="favBtn" onclick="toggleFavFilter()">♡ 收藏 <b id="favNum">0</b></button>
+    </div>
   </header>
 
   <div class="search"><input id="q" type="search" placeholder="🔍 搜索菜名…" oninput="render()"></div>
@@ -120,55 +150,202 @@
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" style="display:none">没有找到符合条件的菜 ~</div>
 
-  <footer class="foot"><div class="chicken">🐔</div><p>用家乡的味道，做出好吃的饭。<br>祝胃口好 · 记得按时吃饭</p></footer>
+  <div id="recordPanel" class="rpanel" style="display:none">
+    <h4>🍽 今日点菜记录</h4>
+    <div class="rpick" id="rpick"></div>
+    <div class="today-chips" id="todayChips" style="display:none"></div>
+    <div class="record-bar">
+      <button class="rbtn" onclick="saveToday()">✔ 记录今天吃了这些</button>
+      <button class="rbtn ghost" onclick="toggleHistory()">📅 查看历史</button>
+      <button class="rbtn ghost" onclick="toggleStats()">📊 吃菜统计</button>
+    </div>
+    <div id="rHistory" style="display:none"></div>
+    <div id="rStats" style="display:none"></div>
+  </div>
+
+  <footer class="foot"><div class="chicken">🐔</div><p>眉老板私房菜 — 用心做好每一餐。</p></footer>
 </div>
 
 <script>
-// 每道菜：cook 为烹饪时长（分钟），用于定时器
+// 每道菜：steps 详细拆解；tips 小贴士；video 为视频链接（留空则不显示）；difficulty 难度
+// 每道菜：steps 详细拆解；tips 小贴士；video 为视频链接（留空则不显示）；difficulty 难度
 const RECIPES=[
- {id:"lajiao-chaorou",name:"辣椒炒肉",tags:["下饭","辣","快手"],icon:"🌶️",cook:20,
+ // ===== 老乡鸡招牌 / 家常 =====
+ {id:"feixi-chicken-soup",name:"肥西老母鸡汤",tags:["老乡鸡","招牌","汤"],icon:"🍲",cook:120,difficulty:"中等",
+  bowl:"linear-gradient(140deg,#ffe8c0,#ffc983 45%,#f5b65e)",
+  intro:"老乡鸡的镇店之宝。汤色金黄、清澈不油，老母鸡慢炖出鲜，一锅暖到心里。",
+  ingredients:[{name:"老母鸡",qty:1,unit:"只"},{name:"生姜",qty:4,unit:"片"},{name:"小葱",qty:2,unit:"根"},{name:"黄酒",qty:1,unit:"勺"},{name:"盐",qty:1.5,unit:"勺"},{name:"枸杞",qty:1,unit:"小撮"},{name:"清水",qty:2500,unit:"毫升"}],
+  steps:["老母鸡斩成大块，反复冲洗干净，冷水下锅。","开大火煮开后转中火，用漏勺撇净浮沫和血沫（这是汤清不腥的关键）。","捞出鸡块，用温水冲净表面浮沫，放入砂锅。","加入足量开水没过鸡块，放姜片、小葱结、黄酒。","大火烧开后转小火，加盖慢炖 1.5–2 小时，中途不打盖。","出锅前 10 分钟加枸杞和盐调味，撒小葱花即可。"],
+  tips:"用砂锅炖最能出鲜；盐一定要最后放，过早放肉会柴。汤上面的油可撇掉更清爽。",
+  video:"https://www.bilibili.com/video/BV1GX4y1c7T6/", time:"2 小时",note:"招牌"},
+ {id:"scallion-chicken",name:"葱油鸡",tags:["老乡鸡","下饭","快手"],icon:"🍗",cook:40,difficulty:"简单",
+  bowl:"linear-gradient(140deg,#ffe8c0,#ffce8a 45%,#f0b15c)",
+  intro:"皮滑肉嫩、葱油香浓。白煮鸡淋上滚烫葱油和豉油汁，满口鲜香不腻，配饭一绝。",
+  ingredients:[{name:"鸡腿",qty:2,unit:"只"},{name:"小葱",qty:1,unit:"把"},{name:"生姜",qty:3,unit:"片"},{name:"蒸鱼豉油",qty:2,unit:"勺"},{name:"花生油",qty:3,unit:"勺"},{name:"小米辣",qty:1,unit:"个"}],
+  steps:["鸡腿洗净，冷水下锅，加姜片和少许盐，中火煮 15–18 分钟至筷子能插透无血水。","捞出立刻放入冰水中浸泡 5 分钟，让皮更脆、肉更嫩。","鸡腿沥干斩成适口大小的块，摆盘。","小葱切碎、小米辣切圈，铺在鸡肉表面。","花生油烧至冒烟，趁热泼在葱上激出香味。","沿盘边淋入蒸鱼豉油，稍等入味即可。"],
+  tips:"冰水浸透是皮爽的关键；泼油要油够热“滋啦”一声才香。",
+  video:"https://www.bilibili.com/video/BV1uqrHYpE8j/", time:"40 分钟",note:"下饭"},
+ {id:"meicai-kourou",name:"梅菜扣肉",tags:["老乡鸡","经典","硬菜"],icon:"🥩",cook:120,difficulty:"较难",
+  bowl:"linear-gradient(140deg,#f3c8a8,#e79a5f 45%,#c56a2f)",
+  intro:"五花肉肥而不腻、入口即化，梅菜咸香解腻，蒸到酥烂，聚餐硬菜担当。",
+  ingredients:[{name:"五花肉",qty:500,unit:"克"},{name:"梅菜",qty:100,unit:"克"},{name:"生抽",qty:2,unit:"勺"},{name:"老抽",qty:1,unit:"勺"},{name:"冰糖",qty:6,unit:"颗"},{name:"葱姜",qty:1,unit:"份"},{name:"八角",qty:1,unit:"个"}],
+  steps:["五花肉冷水下锅煮 20 分钟至七分熟，捞出擦干水分。","肉皮抹一层老抽上色，静置 5 分钟。","平底锅放少许油，肉皮朝下小火煎至金黄起泡。","肉块切成约 0.5cm 的薄片，皮朝下整齐码入碗中。","梅菜提前泡发洗净，加生抽、冰糖炒香，铺在肉上，放葱姜八角。","上锅大火烧开转中小火蒸 1.5 小时，扣入深盘浇汁即可。"],
+  tips:"煎皮那步一定要擦干再煎，否则会溅油；蒸的时间够长才会入口即化。",
+  video:"https://www.bilibili.com/video/BV1HK411u7yQ/", time:"2 小时",note:"经典"},
+ {id:"tomato-egg",name:"番茄炒蛋",tags:["老乡鸡","家常","快手"],icon:"🍅",cook:15,difficulty:"新手",
+  bowl:"linear-gradient(140deg,#ffd9c2,#ff9e62 45%,#f07a3a)",
+  intro:"酸甜开胃、鸡蛋嫩滑。最简单也最考验火候，几分钟搞定一餐。",
+  ingredients:[{name:"番茄",qty:2,unit:"个"},{name:"鸡蛋",qty:3,unit:"个"},{name:"小葱",qty:1,unit:"根"},{name:"盐",qty:1,unit:"勺"},{name:"糖",qty:0.5,unit:"勺"}],
+  steps:["鸡蛋加少许盐打散，番茄切块、小葱切葱花。","锅中热油，倒入蛋液炒至刚凝固成大块，立即盛出。","锅底留油，下番茄中火炒出汁水，加少许盐和糖。","番茄出汁后，把炒好的鸡蛋倒回锅中。","大火快速翻炒让蛋块裹上茄汁，撒葱花出锅。"],
+  tips:"鸡蛋不要炒太久，刚凝固就盛出才嫩；番茄加糖能中和酸味提鲜。",
+  video:"", time:"15 分钟",note:"家常"},
+ {id:"shrimp-steamed-egg",name:"虾仁蒸蛋",tags:["老乡鸡","清爽","家常"],icon:"🥚",cook:20,difficulty:"新手",
+  bowl:"linear-gradient(140deg,#fff0e2,#ffd4a8 45%,#f2b678)",
+  intro:"蛋羹嫩滑如布丁，虾仁鲜甜，补水补蛋白，大人小孩都爱。",
+  ingredients:[{name:"鸡蛋",qty:2,unit:"个"},{name:"虾仁",qty:6,unit:"粒"},{name:"温水",qty:250,unit:"毫升"},{name:"盐",qty:0.5,unit:"勺"},{name:"香油",qty:1,unit:"滴"},{name:"小葱",qty:1,unit:"根"}],
+  steps:["鸡蛋打散，加入温水（水和蛋约 1.5:1）和盐，充分搅匀。","用细筛过一遍蛋液，滤掉泡沫，蒸出来才细腻。","盖上保鲜膜或盖个盘子，防止水汽滴入。","水开后再上锅，大火转中火蒸 8–10 分钟至凝固。","虾仁提前烫熟摆在蛋羹上，再蒸 2 分钟。","出锅淋香油、撒葱花即可。"],
+  tips:"水温要用口感温和的温水（约 40 度），太烫会变成蛋花；盖膜是关键防坑。",
+  video:"", time:"20 分钟",note:"清爽"},
+ {id:"garlic-greens",name:"蒜蓉时蔬",tags:["老乡鸡","清淡","快手"],icon:"🥬",cook:10,difficulty:"新手",
+  bowl:"linear-gradient(140deg,#d8f1d1,#8fd48a 45%,#52a85a)",
+  intro:"一碟爽脆青菜，蒜香扑鼻，是荤菜旁边最清爽的搭配。",
+  ingredients:[{name:"青菜",qty:300,unit:"克"},{name:"大蒜",qty:4,unit:"瓣"},{name:"食用油",qty:2,unit:"勺"},{name:"盐",qty:1,unit:"勺"},{name:"白糖",qty:0,unit:"小撮"}],
+  steps:["青菜洗净沥干水分，大蒜切末。","热锅冷油，先下大半蒜末小火爆香。","转大火，倒入青菜快速翻炒至变色。","加盐和一小撮糖（提鲜），翻匀。","临出锅撒入剩下的生蒜末，快速翻两下即可。"],
+  tips:"全程大火快炒才脆嫩；生蒜末最后放能保留蒜香不冲。",
+  video:"", time:"10 分钟",note:"清淡"},
+ {id:"green-chili-egg",name:"青椒炒蛋",tags:["老乡鸡","下饭","快手"],icon:"🫑",cook:15,difficulty:"新手",
+  bowl:"linear-gradient(140deg,#dff6cf,#a7d96a 45%,#6cae3a)",
+  intro:"青椒微辣爽脆、鸡蛋焦香，简单家常却特别下饭。",
+  ingredients:[{name:"鸡蛋",qty:3,unit:"个"},{name:"青椒",qty:3,unit:"个"},{name:"蒜",qty:2,unit:"瓣"},{name:"盐",qty:1,unit:"勺"},{name:"生抽",qty:0.5,unit:"勺"}],
+  steps:["青椒去籽切丝，蒜切片，鸡蛋加盐打散。","热锅热油，倒入蛋液炒成大块，盛出备用。","锅留底油，下蒜片和青椒丝中火炒至断生发软。","加少许盐和生抽调味，倒回蛋块。","大火翻炒均匀即可出锅。"],
+  tips:"青椒要炒到“虎皮”微皱才有锅气香味。",
+  video:"", time:"15 分钟",note:"下饭"},
+ {id:"hongshaorou",name:"红烧肉",tags:["老乡鸡","经典","硬菜"],icon:"🍖",cook:90,difficulty:"中等",
+  bowl:"linear-gradient(140deg,#f4c3a8,#df8f52 45%,#a8501f)",
+  intro:"色泽红亮、肥而不腻，甜咸适口，配米饭特别香。",
+  ingredients:[{name:"五花肉",qty:500,unit:"克"},{name:"冰糖",qty:15,unit:"克"},{name:"生抽",qty:2,unit:"勺"},{name:"老抽",qty:1,unit:"勺"},{name:"料酒",qty:2,unit:"勺"},{name:"生姜",qty:3,unit:"片"},{name:"八角",qty:1,unit:"个"}],
+  steps:["五花肉切约 3cm 方块，冷水下锅加料酒焯水，撇沫捞出。","小火放冰糖炒糖色，至琥珀色后下五花肉翻炒上色。","加姜片、八角、生抽、老抽、料酒炒香。","倒入没过肉的开水，大火烧开转小火。","加盖焖 40–50 分钟至肉软烂。","开大火收汁，至汤汁浓稠裹在肉上即可。"],
+  tips:"炒糖色用小火警惕炒焦发苦；最后收汁要勤翻动防粘锅。",
+  video:"https://www.bilibili.com/video/BV1BT4y1s7cv/", time:"1.5 小时",note:"经典"},
+ // ===== 湘菜 =====
+ {id:"lajiao-chaorou",name:"辣椒炒肉",tags:["湘菜","下饭","辣"],icon:"🌶️",cook:20,difficulty:"简单",
   bowl:"linear-gradient(140deg,#ffd9a8,#ffa045 45%,#e85a1a)",
-  intro:"湖南家常爆款，辣椒微焦、五花肉油润，配米饭香到停不下来。新手也容易上手。",
-  ingredients:[{name:"五花肉",qty:200,unit:"克"},{name:"青辣椒",qty:4,unit:"个"},{name:"蒜",qty:3,unit:"瓣"},{name:"生抽",qty:1.5,unit:"勺"},{name:"豆豉",qty:1,unit:"小勺"},{name:"盐",qty:0.5,unit:"勺"}],
-  steps:["五花肉切薄片，辣椒斜切圈，蒜拍碎。","干锅不放油，下辣椒煸炒至虎皮状，盛出。","热锅放少许油，下五花肉煸出油、边缘微焦。","下蒜和豆豉炒香，回辣椒，加生抽、盐大火快炒。"],
-  time:"20 分钟",note:"下饭"},
- {id:"zicai-danhuatang",name:"紫菜蛋花汤",tags:["清爽","快手","新手"],icon:"🍜",cook:10,
-  bowl:"linear-gradient(140deg,#ffe9d2,#ffcd9c 45%,#e9a263)",
-  intro:"三分钟出锅的快手汤，紫菜鲜、蛋花嫩，零失败，新手第一道汤。",
-  ingredients:[{name:"紫菜",qty:1,unit:"小把"},{name:"鸡蛋",qty:2,unit:"个"},{name:"葱花",qty:1,unit:"根"},{name:"盐",qty:1,unit:"勺"},{name:"香油",qty:1,unit:"滴"}],
-  steps:["水烧开，下紫菜煮 1 分钟。","鸡蛋打散，转小火沿锅边淋入，用筷子轻轻搅成蛋花。","加盐调味，滴香油、撒葱花出锅。"],
-  time:"10 分钟",note:"新手"},
- {id:"qingchao-tudousi",name:"醋溜土豆丝",tags:["家常","快手","新手"],icon:"🥔",cook:15,
+  intro:"湖南家常爆款，辣椒焦香、五花肉油润，香辣下饭勾人馋虫。",
+  ingredients:[{name:"五花肉",qty:250,unit:"克"},{name:"青螺丝椒",qty:5,unit:"个"},{name:"蒜",qty:4,unit:"瓣"},{name:"豆豉",qty:1,unit:"小勺"},{name:"生抽",qty:1.5,unit:"勺"},{name:"老抽",qty:0.3,unit:"勺"},{name:"盐",qty:0.5,unit:"勺"}],
+  steps:["五花肉切薄片，螺丝椒斜切圈（怕辣可去籽），蒜拍碎。","铁锅烧热不放油，下辣椒干煸至虎皮状、出焦香，盛出。","锅放少许油，下五花肉小火煸出油脂，边缘微焦。","下蒜、豆豉炒香，烹入生抽老抽。","倒回辣椒，大火快速翻炒，加盐翻匀出锅。"],
+  tips:"螺丝椒干煸再炒是湘菜灵魂；五花肉要煸出油才香。",
+  video:"https://www.bilibili.com/video/BV1GZ4y1P75d/", time:"20 分钟",note:"下饭"},
+ {id:"duojiao-fishhead",name:"剁椒鱼头",tags:["湘菜","招牌","辣"],icon:"🐟",cook:30,difficulty:"中等",
+  bowl:"linear-gradient(140deg,#ffd9c8,#ff9e78 45%,#e0502a)",
+  intro:"湘菜头牌，胖鱼头铺满红艳剁椒，鲜辣开胃，蒜香扑鼻。",
+  ingredients:[{name:"胖头鱼头",qty:1,unit:"个"},{name:"剁椒",qty:80,unit:"克"},{name:"生姜",qty:5,unit:"片"},{name:"蒜",qty:5,unit:"瓣"},{name:"蒸鱼豉油",qty:2,unit:"勺"},{name:"小葱",qty:2,unit:"根"},{name:"料酒",qty:1,unit:"勺"}],
+  steps:["鱼头去鳃洗净，从中间剖开摆入大深盘，用料酒和姜片腌 10 分钟去腥。","剁椒用油炒香，连油铺满鱼头表面，放葱段。","水开后上锅大火蒸 12–15 分钟（视鱼头大小）。","蒸好取出，倒掉盘中多余汁水，撒蒜末和葱花。","淋蒸鱼豉油，烧热油淋在表面激香即可。"],
+  tips:"剁椒先炒香更提味；蒸鱼水要倒掉，否则腥。",
+  video:"https://www.bilibili.com/video/BV1ia4y1p7r6/", time:"30 分钟",note:"招牌"},
+ {id:"nongjia-xiaomeirou",name:"农家小炒肉",tags:["湘菜","下饭","辣"],icon:"🥓",cook:20,difficulty:"简单",
+  bowl:"linear-gradient(140deg,#ffd9b0,#ffa95c 45%,#e0631f)",
+  intro:"农家味十足的一道小炒，五花肉配辣椒蒜苗，锅气满满。",
+  ingredients:[{name:"五花肉",qty:200,unit:"克"},{name:"螺丝椒",qty:4,unit:"个"},{name:"蒜苗",qty:2,unit:"根"},{name:"蒜",qty:3,unit:"瓣"},{name:"豆豉",qty:1,unit:"小勺"},{name:"生抽",qty:2,unit:"勺"}],
+  steps:["五花肉切薄片，辣椒斜切，蒜苗切段，蒜拍碎。","肉片下锅煸出油至微卷，加蒜、豆豉爆香。","下辣椒炒至断生出香，烹入生抽。","加蒜苗段，大火快炒十几秒。","翻匀出锅，香辣下饭。"],
+  tips:"蒜苗最后放才脆嫩，别炒过头。",
+  video:"", time:"20 分钟",note:"下饭"},
+ {id:"changsha-choudoufu",name:"长沙臭豆腐",tags:["湘菜","街头","特色"],icon:"🧇",cook:25,difficulty:"较难",
+  bowl:"linear-gradient(140deg,#e8d8c8,#b9a089 45%,#7c5f42)",
+  intro:"外酥里嫩、闻着臭吃着香，配上剁椒和酱油汁，地道长沙味。",
+  ingredients:[{name:"臭豆腐",qty:8,unit:"块"},{name:"剁椒",qty:2,unit:"勺"},{name:"蒜末",qty:1,unit:"份"},{name:"生抽",qty:2,unit:"勺"},{name:"陈醋",qty:1,unit:"勺"},{name:"小葱",qty:1,unit:"根"},{name:"油",qty:0,unit:"适量"}],
+  steps:["臭豆腐冲洗后吸干水分。","锅中倒油烧至 180 度，下臭豆腐中火炸至两面金黄酥脆，捞出控油。","将蒜末、剁椒、生抽、陈醋、少许水调成酱汁，小火烧开。","臭豆腐用竹签戳孔方便入味，摆盘。","浇上热酱汁，撒葱花即可。"],
+  tips:"油温要够高才能炸得外酥里嫩；酱汁收稠点更挂味。",
+  video:"", time:"25 分钟",note:"特色"},
+ {id:"shousi-baocai",name:"手撕包菜",tags:["湘菜","下饭","快手"],icon:"🥗",cook:15,difficulty:"新手",
+  bowl:"linear-gradient(140deg,#d9f0d2,#8fcd7a 45%,#5c9c3a)",
+  intro:"包菜手撕更入味，干辣椒炝锅、陈醋提香，酸辣脆爽超下饭。",
+  ingredients:[{name:"卷心菜",qty:500,unit:"克"},{name:"干辣椒",qty:4,unit:"个"},{name:"蒜",qty:3,unit:"瓣"},{name:"陈醋",qty:1,unit:"勺"},{name:"生抽",qty:1,unit:"勺"},{name:"盐",qty:1,unit:"勺"}],
+  steps:["包菜洗净沥干，用手撕成片（手撕比切更好吃），蒜切片。","热锅冷油，下干辣椒和蒜片小火炸香。","转大火，下包菜猛火快炒，加盐。","炒至断生倒入生抽和陈醋，沿锅边烹激香。","翻匀迅速出锅，保持爽脆。"],
+  tips:"全程大火猛炒不要加水，才能保留脆嫩；陈醋沿锅边淋更香。",
+  video:"", time:"15 分钟",note:"下饭"},
+ {id:"lawei-hesheng",name:"腊味合蒸",tags:["湘菜","传统","硬菜"],icon:"🍖",cook:40,difficulty:"中等",
+  bowl:"linear-gradient(140deg,#f7d3b6,#e3a36b 45%,#a8672f)",
+  intro:"腊肉腊肠腊鱼同蒸，腊味咸香扑鼻，是湘菜下饭经典。",
+  ingredients:[{name:"腊肉",qty:150,unit:"克"},{name:"腊肠",qty:2,unit:"根"},{name:"腊鱼",qty:100,unit:"克"},{name:"干辣椒",qty:3,unit:"个"},{name:"姜丝",qty:1,unit:"份"},{name:"豆豉",qty:1,unit:"小勺"}],
+  steps:["腊肉腊肠腊鱼分别切薄片，腊鱼提前用温水泡软。","取深盘，将三种腊味片交错码放整齐。","放上姜丝、豆豉和干辣椒段。","水开后上锅大火蒸 30–40 分钟。","取出撒葱花，趁热上桌。"],
+  tips:"腊味咸味重，不必加盐；下饭配青菜特别搭。",
+  video:"", time:"40 分钟",note:"传统"},
+ {id:"xiangxi-waipo-cai",name:"湘西外婆菜",tags:["湘菜","下饭","酸辣"],icon:"🥢",cook:15,difficulty:"简单",
+  bowl:"linear-gradient(140deg,#ffe9c8,#ffc986 45%,#f09c3a)",
+  intro:"腌菜酸爽，配肉末辣椒炒香，酸辣开胃，米饭杀手。",
+  ingredients:[{name:"外婆菜",qty:200,unit:"克"},{name:"肉末",qty:100,unit:"克"},{name:"青红椒",qty:2,unit:"个"},{name:"蒜",qty:3,unit:"瓣"},{name:"生抽",qty:1,unit:"勺"},{name:"盐",qty:0,unit:"少许"}],
+  steps:["外婆菜淘洗挤干，青红椒切圈，蒜切末。","热锅下肉末煸炒出油至微焦，加蒜末。","倒入外婆菜和辣椒，大火翻炒。","加生抽调味（外婆菜本身咸，注意盐量）。","炒散炒香即可，配饭极佳。"],
+  tips:"外婆菜要洗净挤干水，否则不脆不入味。",
+  video:"", time:"15 分钟",note:"下饭"},
+ {id:"duojiao-chicken",name:"剁椒炒鸡蛋",tags:["湘菜","快手","辣"],icon:"🌶",cook:12,difficulty:"新手",
+  bowl:"linear-gradient(140deg,#ffddc4,#ffa86e 45%,#ee6e2a)",
+  intro:"两三分钟就好的快手菜，剁椒配鸡蛋咸香微辣，十分下饭。",
+  ingredients:[{name:"鸡蛋",qty:3,unit:"个"},{name:"剁椒",qty:2,unit:"勺"},{name:"小葱",qty:1,unit:"根"},{name:"油",qty:2,unit:"勺"}],
+  steps:["鸡蛋打散，小葱切碎。","热锅热油，倒入蛋液炒至八成熟盛出。","锅留底油，下剁椒炒出红油香。","倒回鸡蛋块，翻炒均匀裹上剁椒。","撒葱花出锅即可。"],
+  tips:"剁椒本身有咸味，一般不用再放盐。",
+  video:"", time:"12 分钟",note:"快手"},
+ {id:"xiangla-shrimp",name:"香辣虾",tags:["湘菜","辣","宴客"],icon:"🦐",cook:20,difficulty:"中等",
+  bowl:"linear-gradient(140deg,#ffdcc0,#ffa45e 45%,#e15518)",
+  intro:"大虾煎香再裹辣酱，壳酥肉嫩，香辣十足，宴客好看又好吃。",
+  ingredients:[{name:"大虾",qty:400,unit:"克"},{name:"干辣椒",qty:6,unit:"个"},{name:"蒜",qty:4,unit:"瓣"},{name:"姜",qty:3,unit:"片"},{name:"生抽",qty:1,unit:"勺"},{name:"料酒",qty:1,unit:"勺"},{name:"花椒",qty:0,unit:"少许"}],
+  steps:["大虾剪须开背去虾线，洗净沥干。","热锅多油，下虾煎至两面变红、壳酥，盛出。","锅留底油，下干辣椒、蒜、姜、花椒炒香。","倒回大虾，烹入料酒、生抽，颠锅翻匀。","收汁裹料，撒葱花出锅。"],
+  tips:"虾要煎透壳才酥；开背更入味去腥。",
+  video:"", time:"20 分钟",note:"宴客"},
+ {id:"suanla-tudousi",name:"酸辣土豆丝",tags:["湘菜","下饭","快手"],icon:"🥔",cook:15,difficulty:"新手",
   bowl:"linear-gradient(140deg,#fff3da,#ffdfa8 45%,#ecc47a)",
-  intro:"脆爽开胃的国民家常菜。土豆丝要切细泡水，醋香酸辣，爽口下饭。",
-  ingredients:[{name:"土豆",qty:2,unit:"个"},{name:"干辣椒",qty:3,unit:"个"},{name:"醋",qty:2,unit:"勺"},{name:"蒜",qty:2,unit:"瓣"},{name:"盐",qty:1,unit:"勺"}],
-  steps:["土豆切细丝，泡水去淀粉沥干。","热锅冷油，下干辣椒和蒜爆香。","倒入土豆丝大火快炒 2 分钟。","沿锅边淋醋，加盐炒匀出锅。"],
-  time:"15 分钟",note:"新手"},
- {id:"kele-jichi",name:"可乐鸡翅",tags:["甜咸","新手","人气"],icon:"🍗",cook:25,
-  bowl:"linear-gradient(140deg,#f3c9a0,#e09557 45%,#b05a1f)",
-  intro:"甜咸适口、色泽红亮，做法简单又上档次的硬菜担当，小朋友超喜欢。",
-  ingredients:[{name:"鸡翅中",qty:8,unit:"个"},{name:"可乐",qty:1,unit:"罐"},{name:"生抽",qty:2,unit:"勺"},{name:"姜",qty:3,unit:"片"},{name:"料酒",qty:1,unit:"勺"}],
-  steps:["鸡翅两面划刀，冷水下锅加料酒焯水捞出。","平底锅煎至两面金黄。","倒可乐没过鸡翅，加生抽、姜片。","中小火炖 15 分钟，转大火收汁至浓稠。"],
-  time:"25 分钟",note:"人气"},
- {id:"conghua-jidanbing",name:"葱花鸡蛋饼",tags:["早餐","快手","新手"],icon:"🥞",cook:15,
-  bowl:"linear-gradient(140deg,#fff1da,#ffdda6 45%,#f0c072)",
-  intro:"早餐神器，面粉+鸡蛋+葱花，摊一摊就成，软嫩咸香，营养快手。",
-  ingredients:[{name:"面粉",qty:100,unit:"克"},{name:"鸡蛋",qty:2,unit:"个"},{name:"葱花",qty:2,unit:"根"},{name:"水",qty:180,unit:"毫升"},{name:"盐",qty:1,unit:"勺"}],
-  steps:["面粉加水搅成稀面糊，打入鸡蛋、加盐和葱花拌匀。","平底锅刷薄油，舀一勺面糊摊平。","小火烙至底面金黄，翻面再烙 1 分钟。"],
-  time:"15 分钟",note:"早餐"},
- {id:"tangyu-qiezi",name:"糖醋茄子",tags:["酸甜","家常","新手"],icon:"🍆",cook:25,
+  intro:"酸辣脆爽、开胃下饭，湘味版更重醋和辣，越吃越香。",
+  ingredients:[{name:"土豆",qty:2,unit:"个"},{name:"干辣椒",qty:4,unit:"个"},{name:"蒜",qty:2,unit:"瓣"},{name:"陈醋",qty:2,unit:"勺"},{name:"盐",qty:1,unit:"勺"},{name:"青椒丝",qty:0,unit:"少许"}],
+  steps:["土豆切细丝，泡水搓洗去淀粉，沥干。","热锅冷油，下干辣椒、蒜爆香。","大火倒入土豆丝快速翻炒，加盐。","沿锅边淋陈醋，加青椒丝。","快速翻匀出锅，酸辣爽脆。"],
+  tips:"淀粉泡干净才脆不粘；全程大火快炒。",
+  video:"", time:"15 分钟",note:"下饭"},
+ {id:"lajiao-sijidou",name:"辣椒炒四季豆",tags:["湘菜","下饭","家常"],icon:"🫛",cook:25,difficulty:"简单",
+  bowl:"linear-gradient(140deg,#d9f2cf,#a4d66a 45%,#5f9c34)",
+  intro:"四季豆炒到表面起皱入味，配辣椒蒜末，咸香下饭。",
+  ingredients:[{name:"四季豆",qty:350,unit:"克"},{name:"青红椒",qty:2,unit:"个"},{name:"蒜",qty:3,unit:"瓣"},{name:"生抽",qty:1,unit:"勺"},{name:"盐",qty:1,unit:"勺"},{name:"油",qty:0,unit:"适量"}],
+  steps:["四季豆撕去老筋，掰段洗净，辣椒切圈、蒜切末。","四季豆下开水焯 2 分钟至半熟（去毒防生吃），捞出沥干。","热锅热油，下蒜末和辣椒爆香。","倒入四季豆中火炒至表皮起皱。","加盐、生抽调味，翻匀出锅。"],
+  tips:"四季豆一定要焯熟/炒熟，生豆角有毒；炒到表面皱才入味。",
+  video:"", time:"25 分钟",note:"家常"},
+ {id:"yuxiang-qiezi",name:"鱼香茄子",tags:["湘菜","鱼香","下饭"],icon:"🍆",cook:30,difficulty:"中等",
   bowl:"linear-gradient(140deg,#f5cdbf,#e69a7d 45%,#b95a3a)",
-  intro:"外酥里糯，糖醋汁酸甜浓郁，超级下饭，不用油炸也能做。",
-  ingredients:[{name:"茄子",qty:2,unit:"根"},{name:"淀粉",qty:3,unit:"勺"},{name:"蒜",qty:3,unit:"瓣"},{name:"糖",qty:2,unit:"勺"},{name:"醋",qty:2,unit:"勺"},{name:"生抽",qty:1,unit:"勺"}],
-  steps:["茄子切滚刀块，裹一层薄淀粉。","小火煎至金黄软糯盛出。","调糖醋汁：糖、醋、生抽、少许水。","下蒜爆香，倒汁煮开，回茄子快速裹匀。"],
-  time:"25 分钟",note:"酸甜"}
+  intro:"鱼香汁酸甜咸鲜微辣，茄子软糯挂满酱汁，超级下饭。",
+  ingredients:[{name:"长茄子",qty:2,unit:"根"},{name:"肉末",qty:80,unit:"克"},{name:"豆瓣酱",qty:1,unit:"勺"},{name:"蒜",qty:4,unit:"瓣"},{name:"姜",qty:2,unit:"片"},{name:"生抽",qty:1.5,unit:"勺"},{name:"醋",qty:1,unit:"勺"},{name:"糖",qty:1,unit:"勺"},{name:"淀粉",qty:1,unit:"小勺"}],
+  steps:["茄子切条，加少许盐腌出水分后挤干，裹薄薄一层淀粉。","热锅多油，下茄子煎至金黄软糯，盛出。","热油下肉末炒散，加豆瓣酱、蒜末姜末炒出红油。","调鱼香汁（生抽、醋、糖、淀粉、少许水）倒入煮开。","倒回茄子，翻炒至酱汁均匀裹上，出锅。"],
+  tips:"茄子先腌再煎能减少吸油；鱼香汁比例以酸甜为主。",
+  video:"", time:"30 分钟",note:"下饭"},
+ {id:"jiangzhi-steamed-chicken",name:"酱香蒸鸡",tags:["湘菜","家常","快手"],icon:"🍗",cook:35,difficulty:"简单",
+  bowl:"linear-gradient(140deg,#ffe3cc,#ffb37a 45%,#e97a30)",
+  intro:"鸡肉腌制入味后上锅蒸，嫩滑多汁，蒜香酱香十足。",
+  ingredients:[{name:"鸡翅根",qty:8,unit:"个"},{name:"姜",qty:4,unit:"片"},{name:"蒜",qty:4,unit:"瓣"},{name:"生抽",qty:2,unit:"勺"},{name:"蚝油",qty:1,unit:"勺"},{name:"料酒",qty:1,unit:"勺"},{name:"淀粉",qty:1,unit:"小勺"}],
+  steps:["鸡翅根划刀，用生抽、蚝油、料酒、姜蒜末、淀粉抓匀腌 20 分钟。","将腌好的鸡块连汁装入深盘。","水开后上锅大火蒸 20–25 分钟至熟透。","取出撒葱花，浇少许热油增香即可。"],
+  tips:"腌制时加一点淀粉能让肉质更嫩滑。",
+  video:"", time:"35 分钟",note:"家常"},
+ {id:"suantai-rous",name:"蒜薹炒肉丝",tags:["湘菜","下饭","家常"],icon:"🌿",cook:20,difficulty:"简单",
+  bowl:"linear-gradient(140deg,#e4f2d2,#a3cf73 45%,#5f9438)",
+  intro:"蒜薹爽脆、肉丝嫩滑，咸香下饭，家常又开胃。",
+  ingredients:[{name:"蒜薹",qty:300,unit:"克"},{name:"瘦肉",qty:150,unit:"克"},{name:"生抽",qty:1.5,unit:"勺"},{name:"料酒",qty:1,unit:"勺"},{name:"淀粉",qty:1,unit:"小勺"},{name:"蒜",qty:2,unit:"瓣"}],
+  steps:["肉切丝，用生抽、料酒、淀粉腌 10 分钟；蒜薹洗净切段。","热锅热油，下肉丝快速滑炒至变色盛出。","锅留底油，下蒜末和蒜薹段大火翻炒。","蒜薹炒至变色变软，回肉丝同炒。","加盐调味，翻匀出锅。"],
+  tips:"肉丝先腌制滑炒再回锅才嫩；蒜薹别炒太软。",
+  video:"", time:"20 分钟",note:"家常"},
+ {id:"mala-bijiandou",name:"麻辣干煸豆角",tags:["湘菜","辣","下饭"],icon:"🫛",cook:25,difficulty:"中等",
+  bowl:"linear-gradient(140deg,#ffe0c0,#ffab60 45%,#ee6920)",
+  intro:"豆角干煸至表皮起皱，麻辣鲜香，配饭一大碗。",
+  ingredients:[{name:"豆角",qty:400,unit:"克"},{name:"干辣椒",qty:8,unit:"个"},{name:"花椒",qty:1,unit:"小勺"},{name:"蒜",qty:4,unit:"瓣"},{name:"豆豉",qty:1,unit:"小勺"},{name:"生抽",qty:1,unit:"勺"}],
+  steps:["豆角去筋掰段洗净，沥干水分。","热锅多油，下豆角中火炸/煎至表皮起皱金黄，捞出。","锅留底油，下干辣椒、花椒、蒜、豆豉爆香。","倒回豆角，加生抽、少许盐大火翻炒。","炒匀入味即可出锅。"],
+  tips:"豆角要沥干再煎，防溅油；煸到起皱才香。",
+  video:"", time:"25 分钟",note:"下饭"},
+ {id:"xiaochao-huangniu",name:"小炒黄牛肉",tags:["湘菜","辣","下饭"],icon:"🥩",cook:20,difficulty:"中等",
+  bowl:"linear-gradient(140deg,#f5c7a0,#e89251 45%,#b4551b)",
+  intro:"黄牛肉大火爆炒，嫩滑多汁，配辣椒芹香，香辣过瘾。",
+  ingredients:[{name:"黄牛肉",qty:250,unit:"克"},{name:"小米辣",qty:5,unit:"个"},{name:"芹菜",qty:2,unit:"根"},{name:"蒜",qty:4,unit:"瓣"},{name:"生抽",qty:2,unit:"勺"},{name:"淀粉",qty:1,unit:"小勺"},{name:"料酒",qty:1,unit:"勺"}],
+  steps:["牛肉逆纹切薄片，用生抽、料酒、淀粉、少许油腌 15 分钟。","小米辣切圈，芹菜切段，蒜切片。","热锅大火多油，下牛肉快速滑炒至变色，立刻盛出。","锅留底油，下小米辣、蒜片爆香，加芹菜段。","芹菜断生后回牛肉，大火颠锅炒匀出锅。"],
+  tips:"牛肉一定要大火快炒、宁生勿老；逆纹切才嫩。",
+  video:"https://www.bilibili.com/video/BV1Hd4y1M7T6/", time:"20 分钟",note:"下饭"}
 ];
 const BASE_QTY=Object.fromEntries(RECIPES.map(r=>[r.id,r.ingredients.map(i=>i.qty)]));
 const state={servings:Object.fromEntries(RECIPES.map(r=>[r.id,1])),favs:new Set(),done:Object.fromEntries(RECIPES.map(r=>[r.id,new Set()])),activeTag:"全部",favMode:false};
 try{JSON.parse(localStorage.getItem("lxg_favs")||"[]").forEach(id=>state.favs.add(id))}catch(e){}
 try{const d=JSON.parse(localStorage.getItem("lxg_done")||"{}");RECIPES.forEach(r=>{state.done[r.id]=new Set(d[r.id]||[])})}catch(e){}
 try{Object.assign(state.servings,JSON.parse(localStorage.getItem("lxg_serv")||"{}"))}catch(e){}
-// 定时器状态：remaining 剩余ms, timerId 定时器句柄, end 结束时间戳
 const timers=Object.fromEntries(RECIPES.map(r=>[r.id,{remaining:r.cook*60*1000,timerId:null,end:null}]));
 function resumeTimers(){
   let persisted={}; try{persisted=JSON.parse(localStorage.getItem("lxg_timers")||"{}")}catch(e){}
@@ -187,14 +364,12 @@ function resumeTimers(){
     }
   });
 }
-
 function persist(){
   localStorage.setItem("lxg_favs",JSON.stringify([...state.favs]));
   localStorage.setItem("lxg_done",JSON.stringify(Object.fromEntries(RECIPES.map(r=>[r.id,[...state.done[r.id]]]))));
   localStorage.setItem("lxg_serv",JSON.stringify(state.servings));
 }
 const fmt=n=>Number.isInteger(n)?n:+n.toFixed(1);
-
 function visibleList(){return RECIPES.filter(r=>{
   if(state.favMode&&!state.favs.has(r.id))return false;
   const q=(document.getElementById("q").value||"").trim().toLowerCase();
@@ -213,7 +388,6 @@ function render(){const list=visibleList();
  list.forEach(r=>document.getElementById("grid").appendChild(card(r)));
  document.getElementById("favNum").textContent=state.favs.size;
  document.getElementById("favBtn").classList.toggle("fav-filter-on",state.favMode);}
-
 function fmtDur(ms){
   const s=Math.max(0,Math.ceil(ms/1000)), h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
   return (h>0? h+":"+String(m).padStart(2,"0") : m)+":"+String(sec).padStart(2,"0");
@@ -228,10 +402,8 @@ function timerHTML(r){
   else if(running) btn=`<button data-t-pause>暂停</button><button data-t-reset>重置</button>`;
   else btn=`<button class="primary" data-t-start>▶ 开始(${r.cook}分钟)</button><button data-t-reset>重置</button>`;
   return `<div class="timer">
-    <div class="t-top">
-      <span class="t-label">⏲ 烹饪定时</span>
-      <span class="t-display ${running?"running":""} ${done?"done":""}" data-tid="${r.id}">${fmtDur(disp)}</span>
-    </div>
+    <div class="t-top"><span class="t-label">⏲ 烹饪定时</span>
+      <span class="t-display ${running?"running":""} ${done?"done":""}" data-tid="${r.id}">${fmtDur(disp)}</span></div>
     <div class="t-ctl">${btn}</div>
     <div class="t-tip">${done?"计时结束，可以开饭啦！":""}</div>
   </div>`;
@@ -241,62 +413,121 @@ function card(r){
   const serving=state.servings[r.id]||1;
   const doneCount=state.done[r.id].size,total=r.steps.length,pct=Math.round(doneCount/total*100);
   el.innerHTML=`
-   <div class="thumbs"><div class="bowl" style="background:${r.bowl}"></div><span>${r.icon}</span>
-     <span class="tag">${r.note}</span>
-     <button class="fav ${state.favs.has(r.id)?"on":"off"}" title="收藏">${state.favs.has(r.id)?"♥":"♡"}</button></div>
-   <div class="body">
-     <div class="head"><h3>${r.name}</h3>
-       <div class="stepper"><button data-min>−</button><span class="n">${serving}</span><button data-plus>+</button></div></div>
-     <p class="intro">${r.intro}</p>
-     <div class="prog">进度 <i>${doneCount}/${total}</i></div>
-     <div class="bar"><span style="width:${pct}%"></span></div>
-     <dl><dt>配料（${serving} 份）</dt><dd>${r.ingredients.map(i=>`<span>${i.name} <b>${fmt(i.qty*serving)}</b>${i.unit}</span>`).join("　")}</dd></dl>
-     <ol class="steps">${r.steps.map((s,idx)=>`<li class="${state.done[r.id].has(idx)?"done":""}" data-step="${idx}">${s}</li>`).join("")}</ol>
-     <div class="meta"><span>⏱ ${r.time}</span><span>🔥 ${r.note}</span><span>🍽 ${serving} 份</span></div>
-     ${timerHTML(r)}
-   </div>`;
+  <div class="thumbs"><div class="bowl" style="background:${r.bowl}"></div><span>${r.icon}</span>
+    <span class="tag">${r.note}</span>
+    <button class="fav ${state.favs.has(r.id)?"on":"off"}" title="收藏">${state.favs.has(r.id)?"♥":"♡"}</button></div>
+  <div class="body">
+    <div class="head"><h3>${r.name}</h3>
+      <div class="stepper"><button data-min>−</button><span class="n">${serving}</span><button data-plus>+</button></div></div>
+    <div class="badges"><span class="b-mini">难度：${r.difficulty}</span><span class="b-mini">⏱ ${r.time}</span></div>
+    <p class="intro">${r.intro}</p>
+    <div class="prog">步骤进度 <i>${doneCount}/${total}</i></div>
+    <div class="bar"><span style="width:${pct}%"></span></div>
+    <dl><dt>配料（${serving} 份）</dt><dd>${r.ingredients.map(i=>`<span>${i.name} <b>${fmt(i.qty*serving)}</b>${i.unit}</span>`).join("　")}</dd></dl>
+    <ol class="steps">${r.steps.map((s,idx)=>`<li class="${state.done[r.id].has(idx)?"done":""}" data-step="${idx}">${s}</li>`).join("")}</ol>
+    <div class="tips">💡 <b>小贴士：</b>${r.tips}</div>
+    ${r.video?`<a class="vlink" href="${r.video}" target="_blank" rel="noopener">▶ 观看视频教程</a>`:""}
+    <div class="meta"><span>🔥 ${r.note}</span><span>🍽 ${serving} 份</span><span>🗂 ${r.tags[0]}</span></div>
+    ${timerHTML(r)}
+  </div>`;
   el.querySelector(".fav").onclick=e=>{e.stopPropagation();state.favs.has(r.id)?state.favs.delete(r.id):state.favs.add(r.id);persist();render();};
   const bump=d=>{state.servings[r.id]=Math.min(8,Math.max(1,(state.servings[r.id]||1)+d));persist();render();};
   el.querySelector("[data-plus]").onclick=()=>bump(1);
   el.querySelector("[data-min]").onclick=()=>bump(-1);
   el.querySelectorAll("li[data-step]").forEach(li=>{li.onclick=()=>{const idx=+li.dataset.step;state.done[r.id].has(idx)?state.done[r.id].delete(idx):state.done[r.id].add(idx);persist();render();};});
-  // 定时器按钮
-  const start=el.querySelector("[data-t-start]");
-  if(start)start.onclick=()=>{tickStart(r.id);render();};
-  const pause=el.querySelector("[data-t-pause]");
-  if(pause)pause.onclick=()=>{tickPause(r.id);render();};
-  const reset=el.querySelector("[data-t-reset]");
-  if(reset)reset.onclick=()=>{tickReset(r.id);render();};
+  const start=el.querySelector("[data-t-start]"); if(start)start.onclick=()=>{tickStart(r.id);render();};
+  const pause=el.querySelector("[data-t-pause]"); if(pause)pause.onclick=()=>{tickPause(r.id);render();};
+  const reset=el.querySelector("[data-t-reset]"); if(reset)reset.onclick=()=>{tickReset(r.id);render();};
   return el;
 }
-function tickStart(id){
-  const t=timers[id];
-  if(t.timerId)clearInterval(t.timerId);
-  if(t.remaining<=0)t.remaining=RECIPES.find(r=>r.id===id).cook*60*1000;
-  t.end=Date.now()+t.remaining;
-  t.timerId=setInterval(()=>{
-    t.remaining=t.end-Date.now();
-    if(t.remaining<=0){t.remaining=0;clearInterval(t.timerId);t.timerId=null;t.end=null;notifyDone(id);render();}
-    else{refreshDisplays(id);}
-  },1000);
-  persistTimers();
-}
+function tickStart(id){const t=timers[id];if(t.timerId)clearInterval(t.timerId);if(t.remaining<=0)t.remaining=RECIPES.find(r=>r.id===id).cook*60*1000;t.end=Date.now()+t.remaining;t.timerId=setInterval(()=>{t.remaining=t.end-Date.now();if(t.remaining<=0){t.remaining=0;clearInterval(t.timerId);t.timerId=null;t.end=null;notifyDone(id);render();}else{refreshDisplays(id);}},1000);persistTimers();}
 function tickPause(id){const t=timers[id];if(t.timerId){clearInterval(t.timerId);t.timerId=null;t.remaining=t.end-Date.now();t.end=null;}refreshDisplays(id);persistTimers();}
 function tickReset(id){const t=timers[id];if(t.timerId)clearInterval(t.timerId);t.timerId=null;t.end=null;t.remaining=RECIPES.find(r=>r.id===id).cook*60*1000;refreshDisplays(id);persistTimers();}
-function refreshDisplays(id){
-  document.querySelectorAll(`[data-tid="${id}"]`).forEach(d=>{ d.textContent=fmtDur(timers[id].timerId&&timers[id].end?timers[id].end-Date.now():timers[id].remaining); });
-}
-function notifyDone(id){
-  const r=RECIPES.find(x=>x.id===id);
-  // 震动（手机）
-  if(navigator.vibrate)try{navigator.vibrate([300,150,300]);}catch(e){}
-  if("Notification" in window && Notification.permission==="granted"){ try{new Notification("⏰ "+r.name+" 好了！",{body:"定时结束，可以开饭啦～"});}catch(e){} }
-}
-function persistTimers(){
-  const out={};Object.entries(timers).forEach(([id,t])=>{ if(t.timerId)out[id]={running:true,end:t.end,remaining:t.remaining}; });
-  localStorage.setItem("lxg_timers",JSON.stringify(out));
-}
+function refreshDisplays(id){document.querySelectorAll(`[data-tid="${id}"]`).forEach(d=>{d.textContent=fmtDur(timers[id].timerId&&timers[id].end?timers[id].end-Date.now():timers[id].remaining);});}
+function notifyDone(id){const r=RECIPES.find(x=>x.id===id);if(navigator.vibrate)try{navigator.vibrate([300,150,300]);}catch(e){}if("Notification" in window&&Notification.permission==="granted"){try{new Notification("⏰ "+r.name+" 好了！",{body:"定时结束，可以开饭啦～"});}catch(e){} }}
+function persistTimers(){const out={};Object.entries(timers).forEach(([id,t])=>{if(t.timerId)out[id]={running:true,end:t.end,remaining:t.remaining};});localStorage.setItem("lxg_timers",JSON.stringify(out));}
 function toggleFavFilter(){state.favMode=!state.favMode;state.activeTag="全部";renderChips();render();}
+
+// ===== 今日点菜 / 记录 =====
+const todaySel = new Set();        // 今天勾选要吃的菜 id
+let rPickerBuilt=false;
+function buildRPicker(){
+  if(!rPickerBuilt){
+    const host=document.getElementById("rpick");
+    host.innerHTML="";
+    RECIPES.forEach(r=>{
+      const b=document.createElement("button");
+      b.textContent=r.name;
+      b.dataset.id=r.id;
+      b.onclick=()=>{
+        todaySel.has(r.id)?todaySel.delete(r.id):todaySel.add(r.id);
+        b.classList.toggle("sel", todaySel.has(r.id));
+        renderTodayChips();
+      };
+      host.appendChild(b);
+    });
+    rPickerBuilt=true;
+  }
+  document.querySelectorAll("#rpick button").forEach(b=>b.classList.toggle("sel", todaySel.has(b.dataset.id)));
+  renderTodayChips();
+}
+function renderTodayChips(){
+  const host=document.getElementById("todayChips");
+  if(todaySel.size===0){host.style.display="none";host.innerHTML="";return;}
+  host.style.display="flex";
+  host.innerHTML=[...todaySel].map(id=>{const r=RECIPES.find(x=>x.id===id);return `<span class="tchip">${r?r.icon:""} ${r?r.name:id} <b>×</b></span>`;}).join("");
+}
+function toggleRecord(){
+  const panel=document.getElementById("recordPanel");
+  const show=panel.style.display==="none";
+  panel.style.display=show?"block":"none";
+  if(show){ buildRPicker(); loadTodaySelection(); loadHistory(1); }
+}
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1).toString().padStart(2,"0")+"-"+d.getDate().toString().padStart(2,"0");}
+function loadTodaySelection(){
+  const store=JSON.parse(localStorage.getItem("mb_today")||"{}");
+  const ids=store[todayKey()]||[];
+  todaySel.clear(); ids.forEach(id=>todaySel.add(id));
+  document.querySelectorAll("#rpick button").forEach(b=>b.classList.toggle("sel", todaySel.has(b.dataset.id)));
+  renderTodayChips();
+}
+function saveToday(){
+  if(todaySel.size===0){alert("还没勾选菜，先点上面的菜再记录哦");return;}
+  const store=JSON.parse(localStorage.getItem("mb_today")||"{}");
+  store[todayKey()]=[...todaySel];
+  localStorage.setItem("mb_today",JSON.stringify(store));
+  // 更新每菜统计
+  const counts=JSON.parse(localStorage.getItem("mb_counts")||"{}");
+  todaySel.forEach(id=>{counts[id]=(counts[id]||0)+1;});
+  localStorage.setItem("mb_counts",JSON.stringify(counts));
+  alert("已记录今天吃的 "+todaySel.size+" 道菜 ✅");
+  loadHistory(1); loadStats();
+}
+function toggleHistory(){const el=document.getElementById("rHistory");el.style.display=el.style.display==="none"?"block":"none";if(el.style.display!=="none")loadHistory(1);}
+function loadHistory(){
+  const store=JSON.parse(localStorage.getItem("mb_today")||"{}");
+  const host=document.getElementById("rHistory");
+  const dates=Object.keys(store).sort().reverse();
+  if(dates.length===0){host.innerHTML="<p style='color:var(--muted)'>还没有记录，先去勾选今天吃的菜吧。</p>";return;}
+  host.innerHTML="<ul class='rlist'></ul>";
+  const list=host.querySelector("ul");
+  dates.forEach(d=>{
+    if(store[d].length===0)return;
+    const names=store[d].map(id=>{const r=RECIPES.find(x=>x.id===id);return r?r.name:id;}).join("、");
+    const li=document.createElement("li");
+    li.innerHTML=`<span class="d">${d}</span><span class="n">${store[d].length} 道 · ${names}</span>`;
+    list.appendChild(li);
+  });
+}
+function toggleStats(){const el=document.getElementById("rStats");el.style.display=el.style.display==="none"?"flex":"none";if(el.style.display==="flex")loadStats();}
+function loadStats(){
+  const counts=JSON.parse(localStorage.getItem("mb_counts")||"{}");
+  const host=document.getElementById("rStats");
+  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  if(sorted.length===0){host.innerHTML="<p style='color:var(--muted)'>还没有吃菜统计，记录后会显示。</p>";host.style.display="block";return;}
+  host.style.display="flex";
+  host.innerHTML=sorted.map(([id,n])=>{const r=RECIPES.find(x=>x.id===id);return `<div class="card"><div class="num">${n}</div><div class="lbl">${r?r.name:id}</div></div>`;}).join("");
+}
 renderChips();render();resumeTimers();
 </script>
 </body>
