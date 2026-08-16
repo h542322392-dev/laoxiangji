@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="老乡鸡厨房">
+<title>老乡鸡 · 菜谱厨房</title>
+<style>
+  :root{
+    --brand:#e8572a;--brand-dark:#c13e15;--gold:#f5b942;--cream:#fdf6ec;
+    --paper:#ffffff;--ink:#3b2a1a;--muted:#8a7260;--line:#f0e2cf;--tick:#00a65a;
+    --shadow:0 18px 40px -18px rgba(190,90,30,.35);--radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 520px at 82% -4%, #fff2dd 0%, transparent 55%),
+      linear-gradient(180deg,#fff7ec 0%,#fdf1e0 100%);
+    color:var(--ink);min-height:100vh;
+    padding:calc(20px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));
+    -webkit-user-select:none;user-select:none;
+  }
+  .wrap{max-width:1000px;margin:0 auto}
+  button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input{font:inherit}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-dark));display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:var(--shadow)}
+  .brand h1{font-size:21px;font-weight:900;line-height:1.12}
+  .brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+  .fav-count{font-size:13px;font-weight:700;color:var(--brand-dark);background:#fff;border:1px solid var(--line);padding:8px 15px;border-radius:999px;box-shadow:0 6px 16px -10px rgba(190,90,30,.4)}
+  .fav-count.fav-filter-on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+  .search{margin-top:18px}
+  .search input{width:100%;padding:13px 18px;border-radius:14px;border:1px solid var(--line);font-size:16px;background:#fff;box-shadow:var(--shadow);outline:none}
+  .search input:focus{border-color:var(--gold)}
+  .filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+  .chip{padding:8px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--muted);transition:.15s}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:var(--shadow)}
+  .count-bar{color:var(--muted);font-size:13px;margin:13px 4px 15px}
+
+  .grid{display:grid;gap:18px}
+  @media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+  .dish{background:var(--paper);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.6);transition:transform .18s ease}
+  .dish:hover{transform:translateY(-3px)}
+  .thumbs{height:110px;position:relative;display:flex;align-items:center;justify-content:center}
+  .thumbs .bowl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.92}
+  .thumbs span{font-size:56px;position:relative;z-index:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.22))}
+  .tag{position:absolute;top:12px;left:12px;z-index:2;background:rgba(60,25,5,.78);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .fav{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 6px 16px -8px rgba(0,0,0,.4);transition:.15s}
+  .fav:hover{transform:scale(1.12)}
+  .fav.on{color:#e5484d}
+  .fav.off{color:#c9b8a5}
+
+  .body{padding:15px 17px 17px;flex:1;display:flex;flex-direction:column}
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .head h3{font-size:19px;font-weight:800;flex:1}
+  .stepper{display:inline-flex;align-items:center;gap:2px;background:#fff3e4;border:1px solid #f3d9b8;border-radius:999px;padding:3px}
+  .stepper button{width:28px;height:28px;border-radius:50%;background:#fff;font-weight:800;color:var(--brand);font-size:16px;box-shadow:0 2px 6px -2px rgba(190,90,30,.5)}
+  .stepper .n{min-width:24px;text-align:center;font-weight:800;font-size:14.5px;color:var(--brand-dark)}
+  .intro{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:10px}
+  .prog{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .prog i{color:var(--brand)}
+  .bar{height:5px;border-radius:4px;background:#f3e4d2;overflow:hidden;margin-bottom:12px}
+  .bar>span{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--brand));transition:width .25s ease}
+  dl{font-size:13.5px;line-height:1.95;margin-bottom:12px;border-top:1px dashed var(--line);padding-top:10px}
+  dl dt{font-weight:700;color:var(--brand);font-size:12.5px;margin-bottom:3px}
+  dl dd{color:#5c4a38}
+  .steps{list-style:none;counter-reset:s;font-size:13.5px}
+  .steps li{counter-increment:s;position:relative;padding:6px 0 6px 34px;line-height:1.7;color:#4c3a28;cursor:pointer;transition:opacity .15s;user-select:none}
+  .steps li:hover{background:#fff7ec;border-radius:10px}
+  .steps li::before{content:counter(s);position:absolute;left:6px;top:8px;width:21px;height:21px;border-radius:50%;background:#fff;border:1.5px solid var(--line);color:var(--muted);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .steps li.done::before{background:var(--gold);border-color:var(--gold);color:#5c3a08;content:"✓"}
+  .steps li.done{opacity:.5;text-decoration:line-through}
+  .meta{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:14px;color:var(--muted);font-size:12.5px}
+  .meta span{display:inline-flex;gap:4px;align-items:center}
+
+  /* 定时器 */
+  .timer{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+  .timer .t-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .timer .t-label{font-size:12.5px;color:var(--muted);font-weight:700}
+  .timer .t-display{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--brand-dark);letter-spacing:1px}
+  .timer .t-display.running{color:var(--brand)}
+  .timer .t-display.done{color:var(--tick)}
+  .t-ctl{display:flex;gap:8px}
+  .t-ctl button{padding:7px 14px;border-radius:10px;font-size:13px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--brand-dark)}
+  .t-ctl button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .t-ctl button:active{transform:scale(.96)}
+  .t-tip{font-size:11.5px;color:var(--muted);margin-top:6px}
+
+  .empty{text-align:center;color:var(--muted);padding:60px 0;font-size:15px}
+  .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:48px;line-height:1.8}
+  .foot .chicken{font-size:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🐔</div>
+      <div>
+        <h1>老乡鸡 · 菜谱厨房</h1>
+        <small>点收藏 · 调份量 · 打勾步骤 · 定时烹饪</small>
+      </div>
+    </div>
+    <button class="fav-count" id="favBtn" onclick="toggleFavFilter()">♡ 收藏 <b id="favNum">0</b></button>
+  </header>
+
+  <div class="search"><input id="q" type="search" placeholder="🔍 搜索菜名…" oninput="render()"></div>
+  <div class="filter-row" id="chips"></div>
+  <div class="count-bar" id="countBar"></div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">没有找到符合条件的菜 ~</div>
+
+  <footer class="foot"><div class="chicken">🐔</div><p>用家乡的味道，做出好吃的饭。<br>祝胃口好 · 记得按时吃饭</p></footer>
+</div>
+
+<script>
+// 每道菜：cook 为烹饪时长（分钟），用于定时器
+const RECIPES=[
+ {id:"lajiao-chaorou",name:"辣椒炒肉",tags:["下饭","辣","快手"],icon:"🌶️",cook:20,
+  bowl:"linear-gradient(140deg,#ffd9a8,#ffa045 45%,#e85a1a)",
+  intro:"湖南家常爆款，辣椒微焦、五花肉油润，配米饭香到停不下来。新手也容易上手。",
+  ingredients:[{name:"五花肉",qty:200,unit:"克"},{name:"青辣椒",qty:4,unit:"个"},{name:"蒜",qty:3,unit:"瓣"},{name:"生抽",qty:1.5,unit:"勺"},{name:"豆豉",qty:1,unit:"小勺"},{name:"盐",qty:0.5,unit:"勺"}],
+  steps:["五花肉切薄片，辣椒斜切圈，蒜拍碎。","干锅不放油，下辣椒煸炒至虎皮状，盛出。","热锅放少许油，下五花肉煸出油、边缘微焦。","下蒜和豆豉炒香，回辣椒，加生抽、盐大火快炒。"],
+  time:"20 分钟",note:"下饭"},
+ {id:"zicai-danhuatang",name:"紫菜蛋花汤",tags:["清爽","快手","新手"],icon:"🍜",cook:10,
+  bowl:"linear-gradient(140deg,#ffe9d2,#ffcd9c 45%,#e9a263)",
+  intro:"三分钟出锅的快手汤，紫菜鲜、蛋花嫩，零失败，新手第一道汤。",
+  ingredients:[{name:"紫菜",qty:1,unit:"小把"},{name:"鸡蛋",qty:2,unit:"个"},{name:"葱花",qty:1,unit:"根"},{name:"盐",qty:1,unit:"勺"},{name:"香油",qty:1,unit:"滴"}],
+  steps:["水烧开，下紫菜煮 1 分钟。","鸡蛋打散，转小火沿锅边淋入，用筷子轻轻搅成蛋花。","加盐调味，滴香油、撒葱花出锅。"],
+  time:"10 分钟",note:"新手"},
+ {id:"qingchao-tudousi",name:"醋溜土豆丝",tags:["家常","快手","新手"],icon:"🥔",cook:15,
+  bowl:"linear-gradient(140deg,#fff3da,#ffdfa8 45%,#ecc47a)",
+  intro:"脆爽开胃的国民家常菜。土豆丝要切细泡水，醋香酸辣，爽口下饭。",
+  ingredients:[{name:"土豆",qty:2,unit:"个"},{name:"干辣椒",qty:3,unit:"个"},{name:"醋",qty:2,unit:"勺"},{name:"蒜",qty:2,unit:"瓣"},{name:"盐",qty:1,unit:"勺"}],
+  steps:["土豆切细丝，泡水去淀粉沥干。","热锅冷油，下干辣椒和蒜爆香。","倒入土豆丝大火快炒 2 分钟。","沿锅边淋醋，加盐炒匀出锅。"],
+  time:"15 分钟",note:"新手"},
+ {id:"kele-jichi",name:"可乐鸡翅",tags:["甜咸","新手","人气"],icon:"🍗",cook:25,
+  bowl:"linear-gradient(140deg,#f3c9a0,#e09557 45%,#b05a1f)",
+  intro:"甜咸适口、色泽红亮，做法简单又上档次的硬菜担当，小朋友超喜欢。",
+  ingredients:[{name:"鸡翅中",qty:8,unit:"个"},{name:"可乐",qty:1,unit:"罐"},{name:"生抽",qty:2,unit:"勺"},{name:"姜",qty:3,unit:"片"},{name:"料酒",qty:1,unit:"勺"}],
+  steps:["鸡翅两面划刀，冷水下锅加料酒焯水捞出。","平底锅煎至两面金黄。","倒可乐没过鸡翅，加生抽、姜片。","中小火炖 15 分钟，转大火收汁至浓稠。"],
+  time:"25 分钟",note:"人气"},
+ {id:"conghua-jidanbing",name:"葱花鸡蛋饼",tags:["早餐","快手","新手"],icon:"🥞",cook:15,
+  bowl:"linear-gradient(140deg,#fff1da,#ffdda6 45%,#f0c072)",
+  intro:"早餐神器，面粉+鸡蛋+葱花，摊一摊就成，软嫩咸香，营养快手。",
+  ingredients:[{name:"面粉",qty:100,unit:"克"},{name:"鸡蛋",qty:2,unit:"个"},{name:"葱花",qty:2,unit:"根"},{name:"水",qty:180,unit:"毫升"},{name:"盐",qty:1,unit:"勺"}],
+  steps:["面粉加水搅成稀面糊，打入鸡蛋、加盐和葱花拌匀。","平底锅刷薄油，舀一勺面糊摊平。","小火烙至底面金黄，翻面再烙 1 分钟。"],
+  time:"15 分钟",note:"早餐"},
+ {id:"tangyu-qiezi",name:"糖醋茄子",tags:["酸甜","家常","新手"],icon:"🍆",cook:25,
+  bowl:"linear-gradient(140deg,#f5cdbf,#e69a7d 45%,#b95a3a)",
+  intro:"外酥里糯，糖醋汁酸甜浓郁，超级下饭，不用油炸也能做。",
+  ingredients:[{name:"茄子",qty:2,unit:"根"},{name:"淀粉",qty:3,unit:"勺"},{name:"蒜",qty:3,unit:"瓣"},{name:"糖",qty:2,unit:"勺"},{name:"醋",qty:2,unit:"勺"},{name:"生抽",qty:1,unit:"勺"}],
+  steps:["茄子切滚刀块，裹一层薄淀粉。","小火煎至金黄软糯盛出。","调糖醋汁：糖、醋、生抽、少许水。","下蒜爆香，倒汁煮开，回茄子快速裹匀。"],
+  time:"25 分钟",note:"酸甜"}
+];
+const BASE_QTY=Object.fromEntries(RECIPES.map(r=>[r.id,r.ingredients.map(i=>i.qty)]));
+const state={servings:Object.fromEntries(RECIPES.map(r=>[r.id,1])),favs:new Set(),done:Object.fromEntries(RECIPES.map(r=>[r.id,new Set()])),activeTag:"全部",favMode:false};
+try{JSON.parse(localStorage.getItem("lxg_favs")||"[]").forEach(id=>state.favs.add(id))}catch(e){}
+try{const d=JSON.parse(localStorage.getItem("lxg_done")||"{}");RECIPES.forEach(r=>{state.done[r.id]=new Set(d[r.id]||[])})}catch(e){}
+try{Object.assign(state.servings,JSON.parse(localStorage.getItem("lxg_serv")||"{}"))}catch(e){}
+// 定时器状态：remaining 剩余ms, timerId 定时器句柄, end 结束时间戳
+const timers=Object.fromEntries(RECIPES.map(r=>[r.id,{remaining:r.cook*60*1000,timerId:null,end:null}]));
+function resumeTimers(){
+  let persisted={}; try{persisted=JSON.parse(localStorage.getItem("lxg_timers")||"{}")}catch(e){}
+  Object.entries(persisted).forEach(([id,v])=>{
+    if(!timers[id]||!v||v.running!==true) return;
+    const t=timers[id];
+    if(v.end && v.end>Date.now()){
+      t.end=v.end; t.remaining=t.end-Date.now();
+      t.timerId=setInterval(()=>{
+        t.remaining=t.end-Date.now();
+        if(t.remaining<=0){t.remaining=0;clearInterval(t.timerId);t.timerId=null;t.end=null;notifyDone(id);render();}
+        else{refreshDisplays(id);}
+      },1000);
+    } else if(v.remaining){
+      t.remaining=Math.max(0,v.remaining);
+    }
+  });
+}
+
+function persist(){
+  localStorage.setItem("lxg_favs",JSON.stringify([...state.favs]));
+  localStorage.setItem("lxg_done",JSON.stringify(Object.fromEntries(RECIPES.map(r=>[r.id,[...state.done[r.id]]]))));
+  localStorage.setItem("lxg_serv",JSON.stringify(state.servings));
+}
+const fmt=n=>Number.isInteger(n)?n:+n.toFixed(1);
+
+function visibleList(){return RECIPES.filter(r=>{
+  if(state.favMode&&!state.favs.has(r.id))return false;
+  const q=(document.getElementById("q").value||"").trim().toLowerCase();
+  if(q&&!(r.name+r.tags.join("")+" "+r.intro).toLowerCase().includes(q))return false;
+  if(state.activeTag!=="全部"&&!r.tags.includes(state.activeTag))return false;
+  return true;})}
+function renderChips(){const all=new Set(["全部"]);RECIPES.forEach(r=>r.tags.forEach(t=>all.add(t)));
+ const host=document.getElementById("chips");host.innerHTML="";
+ all.forEach(tag=>{const b=document.createElement("button");b.className="chip"+(state.activeTag===tag?" active":"");b.textContent=tag;
+   b.onclick=()=>{state.activeTag=tag;renderChips();render();};host.appendChild(b);});}
+function render(){const list=visibleList();
+ document.getElementById("grid").innerHTML="";
+ document.getElementById("empty").style.display=list.length?"none":"block";
+ let tagTxt=state.activeTag!=="全部"?" · 分类：“"+state.activeTag+"”":"";
+ document.getElementById("countBar").textContent="共 "+list.length+" 道"+tagTxt;
+ list.forEach(r=>document.getElementById("grid").appendChild(card(r)));
+ document.getElementById("favNum").textContent=state.favs.size;
+ document.getElementById("favBtn").classList.toggle("fav-filter-on",state.favMode);}
+
+function fmtDur(ms){
+  const s=Math.max(0,Math.ceil(ms/1000)), h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  return (h>0? h+":"+String(m).padStart(2,"0") : m)+":"+String(sec).padStart(2,"0");
+}
+function timerHTML(r){
+  const t=timers[r.id];
+  const running = t.timerId!==null && t.end;
+  const disp = running ? (t.end-Date.now()) : t.remaining;
+  const done = !running && t.remaining<=0;
+  let btn;
+  if(done) btn=`<button class="primary" data-t-reset>重新计时</button>`;
+  else if(running) btn=`<button data-t-pause>暂停</button><button data-t-reset>重置</button>`;
+  else btn=`<button class="primary" data-t-start>▶ 开始(${r.cook}分钟)</button><button data-t-reset>重置</button>`;
+  return `<div class="timer">
+    <div class="t-top">
+      <span class="t-label">⏲ 烹饪定时</span>
+      <span class="t-display ${running?"running":""} ${done?"done":""}" data-tid="${r.id}">${fmtDur(disp)}</span>
+    </div>
+    <div class="t-ctl">${btn}</div>
+    <div class="t-tip">${done?"计时结束，可以开饭啦！":""}</div>
+  </div>`;
+}
+function card(r){
+  const el=document.createElement("article");el.className="dish";
+  const serving=state.servings[r.id]||1;
+  const doneCount=state.done[r.id].size,total=r.steps.length,pct=Math.round(doneCount/total*100);
+  el.innerHTML=`
+   <div class="thumbs"><div class="bowl" style="background:${r.bowl}"></div><span>${r.icon}</span>
+     <span class="tag">${r.note}</span>
+     <button class="fav ${state.favs.has(r.id)?"on":"off"}" title="收藏">${state.favs.has(r.id)?"♥":"♡"}</button></div>
+   <div class="body">
+     <div class="head"><h3>${r.name}</h3>
+       <div class="stepper"><button data-min>−</button><span class="n">${serving}</span><button data-plus>+</button></div></div>
+     <p class="intro">${r.intro}</p>
+     <div class="prog">进度 <i>${doneCount}/${total}</i></div>
+     <div class="bar"><span style="width:${pct}%"></span></div>
+     <dl><dt>配料（${serving} 份）</dt><dd>${r.ingredients.map(i=>`<span>${i.name} <b>${fmt(i.qty*serving)}</b>${i.unit}</span>`).join("　")}</dd></dl>
+     <ol class="steps">${r.steps.map((s,idx)=>`<li class="${state.done[r.id].has(idx)?"done":""}" data-step="${idx}">${s}</li>`).join("")}</ol>
+     <div class="meta"><span>⏱ ${r.time}</span><span>🔥 ${r.note}</span><span>🍽 ${serving} 份</span></div>
+     ${timerHTML(r)}
+   </div>`;
+  el.querySelector(".fav").onclick=e=>{e.stopPropagation();state.favs.has(r.id)?state.favs.delete(r.id):state.favs.add(r.id);persist();render();};
+  const bump=d=>{state.servings[r.id]=Math.min(8,Math.max(1,(state.servings[r.id]||1)+d));persist();render();};
+  el.querySelector("[data-plus]").onclick=()=>bump(1);
+  el.querySelector("[data-min]").onclick=()=>bump(-1);
+  el.querySelectorAll("li[data-step]").forEach(li=>{li.onclick=()=>{const idx=+li.dataset.step;state.done[r.id].has(idx)?state.done[r.id].delete(idx):state.done[r.id].add(idx);persist();render();};});
+  // 定时器按钮
+  const start=el.querySelector("[data-t-start]");
+  if(start)start.onclick=()=>{tickStart(r.id);render();};
+  const pause=el.querySelector("[data-t-pause]");
+  if(pause)pause.onclick=()=>{tickPause(r.id);render();};
+  const reset=el.querySelector("[data-t-reset]");
+  if(reset)reset.onclick=()=>{tickReset(r.id);render();};
+  return el;
+}
+function tickStart(id){
+  const t=timers[id];
+  if(t.timerId)clearInterval(t.timerId);
+  if(t.remaining<=0)t.remaining=RECIPES.find(r=>r.id===id).cook*60*1000;
+  t.end=Date.now()+t.remaining;
+  t.timerId=setInterval(()=>{
+    t.remaining=t.end-Date.now();
+    if(t.remaining<=0){t.remaining=0;clearInterval(t.timerId);t.timerId=null;t.end=null;notifyDone(id);render();}
+    else{refreshDisplays(id);}
+  },1000);
+  persistTimers();
+}
+function tickPause(id){const t=timers[id];if(t.timerId){clearInterval(t.timerId);t.timerId=null;t.remaining=t.end-Date.now();t.end=null;}refreshDisplays(id);persistTimers();}
+function tickReset(id){const t=timers[id];if(t.timerId)clearInterval(t.timerId);t.timerId=null;t.end=null;t.remaining=RECIPES.find(r=>r.id===id).cook*60*1000;refreshDisplays(id);persistTimers();}
+function refreshDisplays(id){
+  document.querySelectorAll(`[data-tid="${id}"]`).forEach(d=>{ d.textContent=fmtDur(timers[id].timerId&&timers[id].end?timers[id].end-Date.now():timers[id].remaining); });
+}
+function notifyDone(id){
+  const r=RECIPES.find(x=>x.id===id);
+  // 震动（手机）
+  if(navigator.vibrate)try{navigator.vibrate([300,150,300]);}catch(e){}
+  if("Notification" in window && Notification.permission==="granted"){ try{new Notification("⏰ "+r.name+" 好了！",{body:"定时结束，可以开饭啦～"});}catch(e){} }
+}
+function persistTimers(){
+  const out={};Object.entries(timers).forEach(([id,t])=>{ if(t.timerId)out[id]={running:true,end:t.end,remaining:t.remaining}; });
+  localStorage.setItem("lxg_timers",JSON.stringify(out));
+}
+function toggleFavFilter(){state.favMode=!state.favMode;state.activeTag="全部";renderChips();render();}
+renderChips();render();resumeTimers();
+</script>
+</body>
+</html>
